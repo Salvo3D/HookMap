@@ -194,6 +194,88 @@ const LAKES = [
   }
 ];
 
+/* ---- Altri laghi reali italiani (coordinate approssimative, dati scheda DEMO) ---- */
+const EXTRA_LAKES_RAW = [
+  // nome, regione, provincia, lat, lon, dimensione, profondità, barca
+  ["Lago Maggiore","Piemonte","Verbano-Cusio-Ossola",45.95,8.60,"212 km²","Fino a 370 m",true],
+  ["Lago d'Orta","Piemonte","Novara",45.80,8.40,"18 km²","Fino a 143 m",true],
+  ["Lago di Viverone","Piemonte","Biella",45.42,8.02,"5.9 km²","Fino a 50 m",true],
+  ["Lago di Mergozzo","Piemonte","Verbano-Cusio-Ossola",45.96,8.46,"1.8 km²","Fino a 73 m",false],
+  ["Lago di Candia","Piemonte","Torino",45.33,7.90,"1.5 km²","Fino a 8 m",false],
+  ["Lago di Como","Lombardia","Como",46.00,9.26,"146 km²","Fino a 410 m",true],
+  ["Lago d'Iseo","Lombardia","Brescia",45.72,10.06,"65 km²","Fino a 251 m",true],
+  ["Lago di Varese","Lombardia","Varese",45.82,8.73,"15 km²","Fino a 26 m",true],
+  ["Lago di Comabbio","Lombardia","Varese",45.77,8.67,"3.6 km²","Fino a 8 m",false],
+  ["Lago di Pusiano","Lombardia","Como",45.80,9.28,"5 km²","Fino a 24 m",false],
+  ["Lago di Garlate","Lombardia","Lecco",45.83,9.40,"4.6 km²","Fino a 34 m",true],
+  ["Lago di Mantova (Superiore)","Lombardia","Mantova",45.17,10.80,"Lago fluviale","Fino a 10 m",true],
+  ["Lago d'Idro","Lombardia","Brescia",45.77,10.50,"11 km²","Fino a 122 m",true],
+  ["Lago di Caldonazzo","Trentino-Alto Adige","Trento",46.00,11.24,"5.6 km²","Fino a 49 m",true],
+  ["Lago di Santa Giustina","Trentino-Alto Adige","Trento",46.36,11.07,"3 km²","Fino a 120 m",false],
+  ["Lago di Molveno","Trentino-Alto Adige","Trento",46.13,10.96,"3.2 km²","Fino a 123 m",true],
+  ["Lago di Santa Croce","Veneto","Belluno",46.10,12.31,"7 km²","Fino a 40 m",true],
+  ["Lago di Garda — Sirmione","Lombardia","Brescia",45.49,10.61,"Grandi acque","Fino a 346 m",true],
+  ["Lago di Fimon","Veneto","Vicenza",45.46,11.55,"0.7 km²","Fino a 4 m",false],
+  ["Lago di Bilancino","Toscana","Firenze",43.97,11.29,"5 km²","Fino a 30 m",true],
+  ["Lago di Massaciuccoli","Toscana","Lucca",43.83,10.32,"7 km²","Fino a 3 m",false],
+  ["Lago di Chiusi","Toscana","Siena",43.05,11.95,"3.9 km²","Fino a 4 m",false],
+  ["Lago di Montepulciano","Toscana","Siena",43.08,11.98,"2 km²","Fino a 5 m",false],
+  ["Lago di Suviana","Emilia-Romagna","Bologna",44.13,10.99,"5.9 km²","Fino a 80 m",false],
+  ["Lago di Brasimone","Emilia-Romagna","Bologna",44.12,11.07,"3 km²","Fino a 40 m",false],
+  ["Lago Trasimeno","Umbria","Perugia",43.13,12.10,"128 km²","Fino a 6 m",true],
+  ["Lago di Piediluco","Umbria","Terni",42.52,12.76,"1.7 km²","Fino a 20 m",true],
+  ["Lago di Corbara","Umbria","Terni",42.69,12.24,"9 km²","Fino a 50 m",false],
+  ["Lago di Alviano","Umbria","Terni",42.57,12.26,"Riserva naturale","Fino a 6 m",false],
+  ["Lago di Bolsena","Lazio","Viterbo",42.60,11.94,"114 km²","Fino a 151 m",true],
+  ["Lago di Vico","Lazio","Viterbo",42.32,12.17,"12 km²","Fino a 50 m",true],
+  ["Lago di Bracciano","Lazio","Roma",42.12,12.23,"57 km²","Fino a 160 m",false],
+  ["Lago di Martignano","Lazio","Roma",42.12,12.27,"2.5 km²","Fino a 54 m",false],
+  ["Lago di Posta Fibreno","Lazio","Frosinone",41.69,13.70,"0.4 km²","Fino a 12 m",false],
+  ["Lago del Salto","Lazio","Rieti",42.22,13.10,"9 km²","Fino a 60 m",true],
+  ["Lago del Turano","Lazio","Rieti",42.22,13.20,"9 km²","Fino a 50 m",true],
+  ["Lago di Campotosto","Abruzzo","L'Aquila",42.55,13.37,"14 km²","Fino a 60 m",false],
+  ["Lago di Scanno","Abruzzo","L'Aquila",41.90,13.88,"1.5 km²","Fino a 32 m",false],
+  ["Lago di Occhito","Puglia","Foggia",41.54,15.00,"13 km²","Fino a 50 m",false],
+  ["Lago di Varano","Puglia","Foggia",41.89,15.76,"60 km²","Fino a 5 m",true],
+  ["Lago di Cecita","Calabria","Cosenza",39.37,16.47,"Lago artificiale","Fino a 50 m",false],
+  ["Lago Omodeo","Sardegna","Oristano",40.12,8.93,"29 km²","Fino a 70 m",true],
+  ["Lago di Cedrino","Sardegna","Nuoro",40.30,9.55,"Lago artificiale","Fino a 50 m",false],
+  ["Lago di Pozzillo","Sicilia","Enna",37.65,14.60,"Lago artificiale","Fino a 50 m",false],
+  ["Lago di Ogliastro","Sicilia","Enna",37.47,14.62,"Lago artificiale","Fino a 30 m",false]
+];
+
+(function buildExtraLakes(){
+  const imgs = LAKES.map(l=>l.image);
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  EXTRA_LAKES_RAW.forEach(([name,region,province,lat,lon,size,depth,boat],k)=>{
+    const id = slug(name);
+    if(LAKES.some(l=>l.id===id)) return;
+    const img = imgs[k % imgs.length];
+    const swims = 6 + (k*5)%16;
+    LAKES.push({
+      id, name, region, province,
+      image:img,
+      gallery:[img, imgs[(k+1)%imgs.length], imgs[(k+2)%imgs.length]],
+      price: 30 + (k*7)%46,
+      rating: Math.round((4.1 + ((k*3)%9)/10)*10)/10,
+      reviews: 20 + (k*37)%180,
+      size, depth,
+      species:["Carpa comune","Carpa specchio","Lucerne"],
+      maxCarp:"Demo: "+(18+(k*3)%12)+" kg",
+      swims, boat, accessible: k%2===0,
+      services:["Parcheggio", ...(k%2===0?["Bagni e docce"]:[]), ...(k%3===0?["Ristorazione"]:[]), ...(boat?["Noleggio barche"]:[]), ...(k%4===0?["Elettricità"]:[])],
+      coords:[lat,lon],
+      description:"Demo dimostrativa: "+name+" è un lago reale ("+province+"); posizione approssimativa. Dati della scheda (prezzi, servizi, catture) di esempio, da verificare.",
+      rules:"Demo: verificare regolamento e permessi di pesca locali prima di ogni sessione.",
+      catches:[
+        {species:"Carpa specchio",weight:(15+(k%9))+",2 kg",date:"Demo — maggio"},
+        {species:"Carpa comune",weight:(13+(k%7))+",6 kg",date:"Demo — giugno"}
+      ],
+      availability:"Disponibilità demo: "+Math.max(1,swims-3)+" postazioni su "+swims
+    });
+  });
+})();
+
 const TRIPS = [
   {
     id:"trip-alps",
@@ -596,6 +678,10 @@ function explorePage(){
         </aside>
 
         <div>
+          <div class="map-search">
+            <input type="search" id="mapSearch" placeholder="Cerca un lago sulla mappa (es. Trasimeno, Garda, Bolsena…)" autocomplete="off" />
+            <div class="map-search-results" id="mapSearchResults" hidden></div>
+          </div>
           <div class="map-box"><div id="exploreMap"></div></div>
           <p class="results-count" id="resultsCount"></p>
           <div class="grid grid-2" id="lakeResults"></div>
@@ -914,33 +1000,96 @@ function dashboardPage(){
 }
 
 /* ---------- Maps ---------- */
+/* Mappe Leaflet (NON Google Maps), tutti provider senza API key.
+   In alto a destra sulla mappa c'è il selettore per cambiare provider. */
+function makeBaseLayers(){
+  return {
+    "Strade (Esri)": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:19,attribution:"Tiles &copy; Esri"}),
+    "Topografica (Esri)": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:19,attribution:"Tiles &copy; Esri"}),
+    "Satellite (Esri)": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom:19,attribution:"Tiles &copy; Esri"}),
+    "OpenTopoMap": L.tileLayer("https://tile.opentopomap.org/{z}/{x}/{y}.png",
+      {maxZoom:17,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'}),
+    "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})
+  };
+}
+
+function createMap(el, center, zoom){
+  // Elimina l'eventuale mappa precedente: il contenitore viene ricreato a ogni cambio pagina
+  if(maps.current){ try{ maps.current.remove(); }catch(e){} maps.current = null; }
+
+  const map = L.map(el,{scrollWheelZoom:true}).setView(center, zoom);
+  const layers = makeBaseLayers();
+  layers["Strade (Esri)"].addTo(map);
+  L.control.layers(layers, null, {collapsed:true, position:"topright"}).addTo(map);
+
+  requestAnimationFrame(()=> map.invalidateSize());
+  setTimeout(()=> map.invalidateSize(), 250);
+  maps.current = map;
+  return map;
+}
+
 function initExploreMap(){
   const el = document.getElementById("exploreMap");
-  if(!el || typeof L === "undefined" || maps.explore) return;
+  if(!el || typeof L === "undefined") return;
 
-  maps.explore = L.map(el).setView([43.8,11.2],6);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(maps.explore);
-
+  const map = createMap(el,[43.8,11.2],6);
+  const bounds = [];
+  map._lakeMarkers = {};
   LAKES.forEach(lake=>{
-    L.marker(lake.coords).addTo(maps.explore)
+    map._lakeMarkers[lake.id] = L.marker(lake.coords).addTo(map)
       .bindPopup(`<strong>${lake.name}</strong><br>${money(lake.price)}/notte<br><a href="#/lake/${lake.id}">Apri scheda</a>`);
+    bounds.push(lake.coords);
   });
+  if(bounds.length) map.fitBounds(bounds,{padding:[40,40],maxZoom:8});
+  bindMapSearch(map);
+}
+
+function bindMapSearch(map){
+  const input = document.getElementById("mapSearch");
+  const box = document.getElementById("mapSearchResults");
+  if(!input || !box) return;
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+  const goTo = lake => {
+    box.hidden = true;
+    input.value = lake.name;
+    map.flyTo(lake.coords, 12, {duration:1.2});
+    map.once("moveend", ()=> map._lakeMarkers[lake.id]?.openPopup());
+    document.getElementById("exploreMap")?.scrollIntoView({behavior:"smooth",block:"center"});
+  };
+
+  const render = () => {
+    const q = norm(input.value.trim());
+    if(!q){ box.hidden = true; return; }
+    const found = LAKES.filter(l=> norm(l.name+" "+l.province+" "+l.region).includes(q)).slice(0,8);
+    box.innerHTML = found.length
+      ? found.map(l=>`<button type="button" data-lake="${l.id}"><strong>${l.name}</strong><small>${l.province} · ${l.region}</small></button>`).join("")
+      : `<div class="map-search-empty">Nessun lago trovato</div>`;
+    box.hidden = false;
+    box.querySelectorAll("[data-lake]").forEach(b=> b.addEventListener("click",()=> goTo(LAKES.find(l=>l.id===b.dataset.lake))));
+  };
+
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", e=>{
+    if(e.key==="Enter"){
+      e.preventDefault();
+      const first = box.querySelector("[data-lake]");
+      if(first) first.click();
+    }
+  });
+  document.addEventListener("click", e=>{ if(!e.target.closest(".map-search")) box.hidden = true; });
 }
 
 function initLakeMap(lake){
   const el = document.getElementById("lakeMap");
-  if(!el || typeof L === "undefined" || maps[lake.id]) return;
+  if(!el || typeof L === "undefined") return;
 
-  maps[lake.id] = L.map(el).setView(lake.coords,12);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(maps[lake.id]);
-
-  L.marker(lake.coords).addTo(maps[lake.id]).bindPopup(`<strong>${lake.name}</strong>`);
+  const map = createMap(el,lake.coords,12);
+  L.marker(lake.coords).addTo(map).bindPopup(`<strong>${lake.name}</strong>`).openPopup();
 }
 
 /* ---------- Explore filters ---------- */

@@ -372,3 +372,12 @@ p{color:#454c47}
   .search-panel{grid-template-columns:1fr}
   .booking-row,.trip-row{flex-direction:column;align-items:flex-start}
 }
+/* Ricerca lago sulla mappa */
+.map-search{position:relative;margin-bottom:12px}
+.map-search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:13px 18px;background:#fff;font:inherit;font-weight:600}
+.map-search-results{position:absolute;z-index:1000;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.15);overflow:hidden;max-height:320px;overflow-y:auto}
+.map-search-results[hidden]{display:none}
+.map-search-results button{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:11px 18px;border:0;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.map-search-results button:hover{background:#f3efe6}
+.map-search-results small{color:#6b7280}
+.map-search-empty{padding:14px 18px;color:#6b7280}
