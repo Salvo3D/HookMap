@@ -57,29 +57,51 @@ La versione attuale è un’applicazione front-end statica basata su HTML, CSS e
 Non utilizza framework front-end, ma organizza il codice in moduli logici separati per facilitare la manutenzione e la futura integrazione con un backend.
 
 ```text
-HookMap/
+Hookmap/
+│
 ├─ index.html
 ├─ style.css
-└─ js/
-   ├─ main.js
-   ├─ state.js
-   ├─ utils.js
-   ├─ components.js
-   ├─ map.js
-   ├─ global-actions.js
-   ├─ auth.js
-   ├─ router.js
-   ├─ data/
-   │  ├─ lakes.js
-   │  ├─ trips.js
-   │  ├─ community.js
-   │  └─ business.js
-   └─ pages/
-      ├─ home.js
-      ├─ explore.js
-      ├─ lake.js
-      ├─ compare.js
-      ├─ community.js
-      ├─ trips.js
-      └─ dashboard.js
+│
+├─ js/
+│  ├─ main.js
+│  ├─ state.js
+│  ├─ utils.js
+│  ├─ components.js
+│  ├─ map.js
+│  ├─ global-actions.js
+│  ├─ auth.js
+│  ├─ router.js
+│  │
+│  ├─ data/
+│  │  ├─ lakes.js
+│  │  ├─ trips.js
+│  │  ├─ community.js
+│  │  └─ business.js
+│  │
+│  └─ pages/
+│     ├─ home.js
+│     ├─ explore.js
+│     ├─ lake.js
+│     ├─ compare.js
+│     ├─ community.js
+│     ├─ trips.js
+│     └─ dashboard.js
+│
+├─ assets/
+│  └─ images/
+│     ├─ HookMap_logo.png
+│     ├─ HookMap_logo_mini.png
+│     ├─ HookMap_logo_mini_blankBG.png
+│     └─ HookMap_logo_testo.png
+│
+└─ vendor/
+   └─ leaflet/
+      ├─ leaflet.css
+      ├─ leaflet.js
+      └─images/
+         ├─ layers-2x.png
+         ├─ layers.png
+         ├─ marker-icon-2x.png
+         ├─ marker-icon.png
+         ├─ marker-shadow.png
 ```
