@@ -1,4 +1,37 @@
 /*generato da AI*/
+
+Architettura attuale
+La versione attuale è un’applicazione front-end statica basata su HTML, CSS e JavaScript vanilla.
+
+Non utilizza framework front-end, ma organizza il codice in moduli logici separati per facilitare la manutenzione e la futura integrazione con un backend.
+
+HookMap/
+├─ index.html
+├─ style.css
+└─ js/
+   ├─ main.js
+   ├─ state.js
+   ├─ utils.js
+   ├─ components.js
+   ├─ map.js
+   ├─ global-actions.js
+   ├─ auth.js
+   ├─ router.js
+   ├─ data/
+   │  ├─ lakes.js
+   │  ├─ trips.js
+   │  ├─ community.js
+   │  └─ business.js
+   └─ pages/
+      ├─ home.js
+      ├─ explore.js
+      ├─ lake.js
+      ├─ compare.js
+      ├─ community.js
+      ├─ trips.js
+      └─ dashboard.js
+
+
 ## Stack tecnico
 
 | Area | Tecnologia attuale | Evoluzione prevista |
