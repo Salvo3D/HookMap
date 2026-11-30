@@ -1,7 +1,85 @@
-Aprire index.html per visualizzare la demo del sito
+# HookMap
 
-i file .js seguono questo schema:
+HookMap è una piattaforma digitale per scoprire, confrontare e prenotare laghi e aree di pesca dedicate al Carp Fishing in Italia.
 
-<img width="203" height="560" alt="Screenshot 2026-11-30 170852" src="https://github.com/user-attachments/assets/44643776-be6d-4892-a1bf-2da5f2b3ee66" />
+Il progetto collega pescatori, gestori di laghi e tutor di fishing trip in un’unica piattaforma: ricerca delle acque, informazioni tecniche, disponibilità delle postazioni, prenotazioni, community e contenuti di pesca.
 
-style.css è la grafica
+La versione attuale è una base funzionale front-end. L’architettura è stata pensata per evolvere verso una piattaforma completa, con backend, database, autenticazione reale, pagamenti e gestione multi-tenant per i gestori.
+
+## Obiettivo del progetto
+
+HookMap vuole risolvere tre problemi principali:
+
+- Trovare acque adatte al Carp Fishing in base a regione, servizi, accessibilità, dimensioni e modalità di pesca
+- Confrontare in modo trasparente laghi, postazioni, prezzi e caratteristiche
+- Consentire ai gestori di pubblicare e gestire la propria struttura, le postazioni e le prenotazioni
+
+La piattaforma è pensata per crescere da un catalogo nazionale di laghi a un marketplace di pesca sportiva.
+
+## Funzionalità previste
+
+### Per i pescatori
+
+- Ricerca avanzata di laghi e aree di pesca
+- Mappa interattiva con marker, ricerca e filtri
+- Schede dettagliate dei laghi
+- Confronto tra più acque
+- Prenotazione di postazioni
+- Gestione di preferiti e prenotazioni
+- Pubblicazione di catch report
+- Partecipazione a gruppi e ricerca di compagni di sessione
+- Prenotazione di Fishing Trip con tutor
+- Account gratuito e Premium
+
+### Per i gestori
+
+- Creazione e gestione della scheda del lago
+- Gestione delle postazioni
+- Impostazione di prezzi, stagioni e disponibilità
+- Gestione delle prenotazioni
+- Gestione del noleggio attrezzature
+- Report su prenotazioni, occupazione e incassi
+- Piani Business Basic e Business Pro
+
+### Per la piattaforma
+
+- Catalogo nazionale di laghi e aree di pesca
+- Sistema di recensioni e valutazioni
+- Moderazione dei contenuti della community
+- Gestione di account, ruoli e permessi
+- Sistema di pagamenti e commissioni
+- Notifiche per disponibilità, prenotazioni e messaggi
+
+## Architettura attuale
+
+La versione attuale è un’applicazione front-end statica basata su HTML, CSS e JavaScript vanilla.
+
+Non utilizza framework front-end, ma organizza il codice in moduli logici separati per facilitare la manutenzione e la futura integrazione con un backend.
+
+```text
+HookMap/
+├─ index.html
+├─ style.css
+└─ js/
+   ├─ main.js
+   ├─ state.js
+   ├─ utils.js
+   ├─ components.js
+   ├─ map.js
+   ├─ global-actions.js
+   ├─ auth.js
+   ├─ router.js
+   ├─ data/
+   │  ├─ lakes.js
+   │  ├─ trips.js
+   │  ├─ community.js
+   │  └─ business.js
+   └─ pages/
+      ├─ home.js
+      ├─ explore.js
+      ├─ lake.js
+      ├─ compare.js
+      ├─ community.js
+      ├─ trips.js
+      └─ dashboard.js
+```
