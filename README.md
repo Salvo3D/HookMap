@@ -10,7 +10,7 @@ La versione attuale è una base funzionale front-end. L’architettura è stata 
 
 HookMap vuole risolvere tre problemi principali:
 
-- Trovare acque adatte al Carp Fishing in base a regione, servizi, accessibilità, dimensioni e modalità di pesca
+- Trovare acque adatte al Carp Fishing (non solo) in base a regione, servizi, accessibilità, dimensioni e modalità di pesca
 - Confrontare in modo trasparente laghi, postazioni, prezzi e caratteristiche
 - Consentire ai gestori di pubblicare e gestire la propria struttura, le postazioni e le prenotazioni
 
