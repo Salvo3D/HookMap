@@ -5,6 +5,7 @@ La versione attuale è un’applicazione front-end statica basata su HTML, CSS e
 
 Non utilizza framework front-end, ma organizza il codice in moduli logici separati per facilitare la manutenzione e la futura integrazione con un backend.
 
+```text
 HookMap/
 ├─ index.html
 ├─ style.css
@@ -30,6 +31,7 @@ HookMap/
       ├─ community.js
       ├─ trips.js
       └─ dashboard.js
+```
 
 
 ## Stack tecnico
