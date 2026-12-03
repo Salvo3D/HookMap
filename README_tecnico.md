@@ -20,6 +20,7 @@ Hookmap/
 │  ├─ global-actions.js
 │  ├─ auth.js
 │  ├─ router.js
+|  ├─ theme.js
 │  │
 │  ├─ data/
 │  │  ├─ lakes.js
@@ -52,7 +53,7 @@ Hookmap/
          ├─ layers.png
          ├─ marker-icon-2x.png
          ├─ marker-icon.png
-         ├─ marker-shadow.png
+         └─ marker-shadow.png
 ```
 
 
