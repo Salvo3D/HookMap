@@ -1,6 +1,6 @@
 /* js/data/community.js */
 
-[
+const POSTS = [
   {
     id:1,
     user:"Marco R.",
