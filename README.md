@@ -71,6 +71,7 @@ Hookmap/
 │  ├─ global-actions.js
 │  ├─ auth.js
 │  ├─ router.js
+   ├─ theme.js
 │  │
 │  ├─ data/
 │  │  ├─ lakes.js
