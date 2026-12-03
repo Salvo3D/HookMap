@@ -11,6 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <script>
+  (function(){
+    var t = localStorage.getItem("theme");
+    if(t) document.documentElement.setAttribute("data-theme", t);
+  })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -31,6 +38,7 @@
       </nav>
 
       <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambia tema">🌙</button>
         <button class="btn btn-ghost" id="loginBtn">Accedi</button>
         <button class="btn btn-gold" id="registerBtn">Registrati</button>
         <button class="menu-toggle" id="menuToggle" aria-label="Apri menu">
@@ -158,6 +166,7 @@
   <script src="js/auth.js"></script>
   <script src="js/router.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/theme.js"></script>
 
 </body>
 </html>
