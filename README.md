@@ -60,8 +60,12 @@ Non utilizza framework front-end, ma organizza il codice in moduli logici separa
 Hookmap/
 │
 ├─ index.html
-├─ style.css
 │
+├─css/
+|  ├─base.css
+|  ├─light.css
+|  └─dark.css
+|
 ├─ js/
 │  ├─ main.js
 │  ├─ state.js
