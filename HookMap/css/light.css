@@ -1,0 +1,26 @@
+/* css/light.css - tema chiaro */
+:root{
+  --forest:#183B2B;
+  --deep:#10251C;
+  --sand:#E8E1D3;
+  --white:#FFFFFF;
+  --anthracite:#202521;
+  --gold:#C5A46D;
+  --muted:#6B736D;
+  --line:rgba(24,59,43,.12);
+  --radius:20px;
+  --shadow:0 18px 50px rgba(16,37,28,.12);
+  --shadow-sm:0 8px 24px rgba(16,37,28,.08);
+
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --text-soft:#454c47;
+  --heading:#10251C;
+  --brand-text:#183B2B;
+  --gold-text:#8d6f37;
+  --field-bg:#FFFFFF;
+  --header-bg:rgba(255,255,255,.9);
+  --glass:rgba(255,255,255,.96);
+  --hover-bg:#f3efe6;
+  color-scheme:light;
+}

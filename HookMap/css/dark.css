@@ -1,0 +1,26 @@
+/* css/dark.css - tema scuro */
+:root{
+  --forest:#183B2B;
+  --deep:#10251C;
+  --sand:#1f3328;
+  --white:#FFFFFF;
+  --anthracite:#e6ebe7;
+  --gold:#C5A46D;
+  --muted:#9aa49d;
+  --line:rgba(232,225,211,.14);
+  --radius:20px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --shadow-sm:0 8px 24px rgba(0,0,0,.35);
+
+  --bg:#0c1511;
+  --surface:#14231b;
+  --text-soft:#b4bcb6;
+  --heading:#f1f4f1;
+  --brand-text:#8fc4a6;
+  --gold-text:#d9bd8a;
+  --field-bg:#0f1b15;
+  --header-bg:rgba(12,21,17,.9);
+  --glass:rgba(20,35,27,.96);
+  --hover-bg:#1f3328;
+  color-scheme:dark;
+}
