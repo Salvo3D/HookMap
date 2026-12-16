@@ -139,8 +139,9 @@ function bindHome(){
     const people = document.getElementById("hPeople").value;
     const size = document.getElementById("hSize").value;
     showToast(`Ricerca demo: ${region || "tutte le regioni"} · ${people} pescatori · ${size ? size + " kg" : "tutte le taglie"}`);
+    homeSearch = { region };
     location.hash = "#/explore";
-  });
+   });
 
   document.getElementById("userCta")?.addEventListener("click",()=>{
     openAuth("register");

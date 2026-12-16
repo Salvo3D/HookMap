@@ -16,6 +16,10 @@ function router(){
     app.innerHTML = explorePage();
     document.querySelector('[data-nav="explore"]')?.classList.add("active");
     initExploreMap();
+    if(homeSearch){
+      if(homeSearch.region) document.getElementById("fRegion").value = homeSearch.region;
+      homeSearch = null;
+    }
     applyExploreFilters();
     bindExplore();
   }
