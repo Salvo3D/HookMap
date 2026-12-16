@@ -49,16 +49,6 @@ function explorePage(){
             </select>
           </div>
           <div class="filter-group">
-            <label>Tipo di sessione</label>
-            <div class="checks">
-              <label class="check"><input type="checkbox" id="fSolo" /> Pesca in solitaria</label>
-              <label class="check"><input type="checkbox" id="fGroup" /> Pesca in gruppo</label>
-              <label class="check"><input type="checkbox" id="f24" /> 24 ore</label>
-              <label class="check"><input type="checkbox" id="f48" /> 48 ore</label>
-              <label class="check"><input type="checkbox" id="f72" /> 72 ore</label>
-            </div>
-          </div>
-          <div class="filter-group">
             <label>Servizi e caratteristiche</label>
             <div class="checks">
               <label class="check"><input type="checkbox" id="fServices" /> Servizi completi</label>
@@ -123,7 +113,7 @@ function bindExplore(){
     ["fRegion","fProvince"].forEach(id=>document.getElementById(id).value="");
     document.getElementById("fMaxPrice").value = 80;
     label.textContent = "Fino a €80";
-    ["fSolo","fGroup","f24","f48","f72","fServices","fAccess","fBoat"].forEach(id=>{
+    ["fServices","fAccess","fBoat"].forEach(id=>{
       const el=document.getElementById(id); if(el) el.checked=false;
     });
     applyExploreFilters();
