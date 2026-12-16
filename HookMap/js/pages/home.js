@@ -31,11 +31,13 @@ function homePage(){
           </select>
         </div>
         <div class="field">
-          <label for="hSession">Sessione</label>
-          <select id="hSession">
-            <option value="24">24 ore</option>
-            <option value="48">48 ore</option>
-            <option value="72">72 ore</option>
+          <label for="hSize">Taglia pesci</label>
+          <select id="hSize">
+            <option value="">Tutte le taglie</option>
+            <option value="0-10">Fino a 10 kg</option>
+            <option value="10-20">10 – 20 kg</option>
+            <option value="20-30">20 – 30 kg</option>
+            <option value="30-99">Oltre 30 kg</option>
           </select>
         </div>
         <button class="btn btn-gold" type="submit">Cerca lago</button>
@@ -135,8 +137,8 @@ function bindHome(){
     e.preventDefault();
     const region = document.getElementById("hRegion").value;
     const people = document.getElementById("hPeople").value;
-    const session = document.getElementById("hSession").value;
-    showToast(`Ricerca demo: ${region || "tutte le regioni"} · ${people} pescatori · ${session} ore`);
+    const size = document.getElementById("hSize").value;
+    showToast(`Ricerca demo: ${region || "tutte le regioni"} · ${people} pescatori · ${size ? size + " kg" : "tutte le taglie"}`);
     location.hash = "#/explore";
   });
 
