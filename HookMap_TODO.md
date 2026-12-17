@@ -112,9 +112,7 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 
 ## 6. Repository
 
-- [ ] Cartella doppia `HookMap/HookMap`
 - [ ] Albero del README diverso dalla realtà
-- [ ] Rinominare `Migioramenti.md` → `Miglioramenti.md`
 - [ ] `.gitignore` (`.idea/`, `tree.png`)
 - [ ] Licenza
 - [ ] ESLint e test automatici
