@@ -110,3 +110,9 @@ Hookmap/
          ├─ marker-icon.png
          └─ marker-shadow.png
 ```
+
+
+##Come provare:
+
+- Scarica o clona la repository.
+- da terminale della cartella esegui ```text python server.py ```
