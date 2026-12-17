@@ -23,43 +23,77 @@ document.querySelectorAll('input[name="accountType"]').forEach(input=>{
   input.addEventListener("change",()=>selectAccountType(input.value));
 });
 
-document.getElementById("authForm").addEventListener("submit",e=>{
+document.getElementById("authSwitchBtn").addEventListener("click",()=>{
+  const mode = document.getElementById("authModal").dataset.mode;
+  setAuthMode(mode === "login" ? "register" : "login");
+});
+
+document.getElementById("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  const name = document.getElementById("authUser").value.trim();
-  const type = document.querySelector('input[name="accountType"]:checked').value;
+  const modal = document.getElementById("authModal");
+  const isLogin = modal.dataset.mode === "login";
+  const errorBox = document.getElementById("authError");
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  errorBox.hidden = true;
 
-  currentUser = type === "business"
-    ? {
-        type:"business",
-        name,
-        plan:document.getElementById("businessPlan").value,
-        lakeId:BUSINESS_LAKE_ID
-      }
-    : {
-        type:"user",
-        name,
-        plan:document.getElementById("userPlan").value
-      };
-      
+  let payload;
+  if(isLogin){
+    payload = { email, password };
+  }else{
+    const type = document.querySelector('input[name="accountType"]:checked').value;
+    payload = {
+      name: document.getElementById("authUser").value.trim(),
+      email,
+      password,
+      type,
+      plan: document.getElementById(type === "business" ? "businessPlan" : "userPlan").value
+    };
+  }
+
+  let res, data;
+  try{
+    res = await fetch(isLogin ? "/api/login" : "/api/register",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify(payload)
+    });
+    data = await res.json();
+  }catch(err){
+    errorBox.textContent = "Server locale non raggiungibile. Avvia server.py e apri http://localhost:8000";
+    errorBox.hidden = false;
+    return;
+  }
+
+  if(!res.ok){
+    errorBox.textContent = data.error || "Errore sconosciuto.";
+    errorBox.hidden = false;
+    return;
+  }
+
+  currentUser = data.type === "business"
+    ? { type:"business", name:data.name, plan:data.plan, lakeId:BUSINESS_LAKE_ID }
+    : { type:"user", name:data.name, plan:data.plan };
+
   updateHeaderAuth();
 
-  const next = document.getElementById("authModal").dataset.next;
+  const next = modal.dataset.next;
   closeAuth();
 
   showToast(
     currentUser.type === "business"
-      ? `Area azienda attivata per ${name}.`
-      : `Benvenuto in HOOKMAP, ${name}!`
+      ? `Area azienda attivata per ${currentUser.name}.`
+      : `Benvenuto in HOOKMAP, ${currentUser.name}!`
   );
 
-  if(next?.startsWith("book:")){
-    location.hash = `#/lake/${next.split(":")[1]}`;
-  }else if(next){
-    location.hash = `#/${next}`;
-  }else{
-    location.hash = "#/dashboard";
-  }
+  let target = "#/dashboard";
+  if(next?.startsWith("book:")) target = `#/lake/${next.split(":")[1]}`;
+  else if(next) target = `#/${next}`;
+
+  // se l'indirizzo è già quello, hashchange non scatta: aggiorno la pagina a mano
+  if(location.hash === target) router();
+  else location.hash = target;
 });
 
 window.addEventListener("hashchange",router);

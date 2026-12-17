@@ -51,6 +51,9 @@ p{color:var(--text-soft)}
 [hidden]{display:none!important}
 .profile-btn{width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--gold);border:2px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:.9rem;cursor:pointer}
 .profile-btn:hover{filter:brightness(1.1)}
+.auth-error{color:#d64545;font-weight:600;margin:4px 0 12px}
+.auth-switch{text-align:center;margin-top:14px}
+.link-btn{font-weight:700;color:var(--brand-text);text-decoration:underline}
 .menu-toggle{display:none;flex-direction:column;gap:5px;padding:10px}
 .menu-toggle span{width:22px;height:2px;background:var(--heading);border-radius:2px}
 

@@ -96,7 +96,7 @@
       <button class="modal-close" data-close-modal aria-label="Chiudi">×</button>
 
       <h3 id="authTitle">Accedi a HOOKMAP</h3>
-      <p class="muted">Scegli il tipo di account. Demo: nessun dato viene inviato a un server.</p>
+      <p class="muted">Demo locale: i dati restano sul tuo computer. Usa solo password finte.</p>
 
       <form id="authForm">
         <div class="account-type">
@@ -125,6 +125,10 @@
           <input type="email" id="authEmail" required placeholder="nome@email.it" />
         </label>
 
+        <label>Password
+          <input type="password" id="authPassword" required minlength="4" autocomplete="current-password" placeholder="Password finta (demo)" />
+        </label>
+
         <div id="userPlanBox">
           <label>Piano pescatore</label>
           <select id="userPlan">
@@ -141,8 +145,9 @@
           </select>
         </div>
 
+        <p class="auth-error" id="authError" hidden></p>
         <button class="btn btn-primary full" type="submit">Continua</button>
-      </form>
+        <p class="small muted auth-switch"><span id="authSwitchText"></span> <button type="button" class="link-btn" id="authSwitchBtn"></button></p>      </form>
     </div>
   </div>
 
