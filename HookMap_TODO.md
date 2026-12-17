@@ -112,12 +112,11 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 
 ## 6. Repository
 
-- [ ] Albero del README diverso dalla realtà
 - [ ] `.gitignore` (`.idea/`, `tree.png`)
 - [ ] Licenza
 - [ ] ESLint e test automatici
 
-## 7. Da `Migioramenti.md` (non ancora fatti)
+## 7. Da `Miglioramenti.md` (non ancora fatti)
 
 - [ ] Calendario libero
 - [ ] Penali di cancellazione
