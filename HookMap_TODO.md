@@ -32,8 +32,8 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 - [ ] Campi mai letti: `authEmail`, `hDate`, `bType`, `fNights`, `fPeople`
 - [ ] `hSize` e `hPeople` (home) usati solo per un messaggio
 - [ ] Filtri **notti** e **numero pescatori**: implementarli (servono `maxAnglers` e dati sulle notti)
-- [ ] Login uguale alla registrazione: nessuna password, email non letta
-- [ ] "Tipo di account" mostrato anche in "Accedi"
+- [x] Login uguale alla registrazione: nessuna password, email non letta
+- [x] "Tipo di account" mostrato anche in "Accedi"
 - [ ] `currentUser` solo in memoria: dopo il refresh sei fuori
 - [ ] `lakeId` dell'utente business salvato ma mai letto (sempre il lago di Levico)
 - [ ] Dashboard: numeri e prenotazioni scritti a mano
