@@ -118,9 +118,35 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 
 ## 7. Da `Miglioramenti.md` (non ancora fatti)
 
-- [ ] Calendario libero
-- [ ] Penali di cancellazione
-- [ ] Priorità in elenco
-- [ ] Offerte last minute
-- [ ] Piani a pagamento
-- [ ] Negozio
+### 7.1 Catalogo
+- [ ] Ampliare l'elenco dei laghi disponibili, per aumentare l'offerta territoriale e l'attrattività (vedi anche sezione 3: doppioni e dati da correggere)
+
+### 7.2 Piani di abbonamento
+- [ ] **Aziende/Proprietari laghi:**
+  - gestione di più laghi (vedi sezione 2: `lakeId`)
+  - sezione "Catture" con mappe e foto delle catture storiche, precedenti al lancio dell'app
+  - acquisto della priorità in elenco
+  - gestione di regolamenti e offerte
+- [ ] **Utenti con piano a pagamento:**
+  - batimetriche dettagliate
+  - individuazione di spot e ostacoli
+  - consigli di pesca specifici per luogo
+- [ ] Collegare i piani alle funzioni reali (vedi sezione 2: Premium, Basic, Pro cambiano solo l'etichetta)
+
+### 7.3 Funzioni nuove per i proprietari
+- [ ] **Sezione Catture:** caricare mappe e foto delle catture storiche precedenti all'app, per validare la qualità del lago (richiede il caricamento vero delle immagini, sezione 4)
+- [ ] **Priorità in elenco:** opzione a pagamento per un posizionamento prioritario del proprio lago (legata a "Ordina per" e "Più popolari")
+- [ ] **Sezione Regolamento:** centralizzare le regole del lago (orari, tecniche vietate, limiti di cattura, ecc.), usando il regolamento strutturato della sezione 3
+- [ ] **Sezione Recensioni e Avvertenze:** gli utenti lasciano feedback, consigli e avvertenze sulla pesca in quel luogo (richiede moderazione, sezione 4)
+- [ ] **Offerte last minute:** sezione in cui i proprietari propongono posti liberi a prezzo ridotto, per massimizzare l'occupazione
+
+### 7.4 Prenotazione e pagamento
+- [ ] **Pagamento in-app:** integrare direttamente i metodi di pagamento (vedi sezione 4: Pagamenti)
+- [ ] **Calendario flessibile:** sostituire le opzioni fisse 24-48-72 ore con un selettore di data completo, per scegliere liberamente la data di pescata
+- [ ] **Penale di cancellazione scalare:** percentuali decrescenti in base alla vicinanza alla data di prenotazione
+  - cancellazione molto vicina alla pescata → penale maggiore
+  - cancellazione con più anticipo → penale minore
+
+### 7.5 Sviluppi futuri
+- [ ] **Negozio online (e-commerce integrato):** merchandising brandizzato e attrezzatura specializzata per la pesca
+- [ ] Realizzarlo tramite partnership strategiche con altre aziende del settore, per ampliare il catalogo
