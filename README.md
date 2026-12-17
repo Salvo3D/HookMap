@@ -115,4 +115,7 @@ Hookmap/
 ## Come provare:
 
 - Scarica o clona la repository.
-- da terminale della cartella esegui ```python server.py``` e nel browser apri ```http://localhost:8000```
+- da terminale della cartella esegui ```python server.py``` e nel browser apri ```http://localhost:8000```.
+- dopo la registrazione nella radice del progetto si crea la cartella ```local/``` con il file ```user.json``` che contiene i dati dell'utente.
+
+  La cartella ```local/``` è nel ```.gitignore```, quindi non viene salvata su GitHub, resta locale nel PC.
