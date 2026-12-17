@@ -35,3 +35,17 @@ function selectAccountType(type){
     ? "Crea il tuo account Azienda"
     : "Crea il tuo account HOOKMAP";
 }
+
+
+function updateHeaderAuth(){
+  const logged = !!currentUser;
+  document.getElementById("loginBtn").hidden = logged;
+  document.getElementById("registerBtn").hidden = logged;
+
+  const profile = document.getElementById("profileBtn");
+  profile.hidden = !logged;
+  if(logged){
+    profile.textContent = currentUser.name.split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+    profile.title = currentUser.name;
+  }
+}

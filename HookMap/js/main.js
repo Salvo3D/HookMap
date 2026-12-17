@@ -17,6 +17,7 @@ document.getElementById("loginBtn").addEventListener("click",()=>openAuth("login
 document.getElementById("registerBtn").addEventListener("click",()=>openAuth("register"));
 document.getElementById("footerLogin").addEventListener("click",()=>openAuth("login"));
 document.getElementById("footerRegister").addEventListener("click",()=>openAuth("register"));
+document.getElementById("profileBtn").addEventListener("click",()=>{ location.hash = "#/dashboard"; });
 
 document.querySelectorAll('input[name="accountType"]').forEach(input=>{
   input.addEventListener("change",()=>selectAccountType(input.value));
@@ -40,6 +41,8 @@ document.getElementById("authForm").addEventListener("submit",e=>{
         name,
         plan:document.getElementById("userPlan").value
       };
+      
+  updateHeaderAuth();
 
   const next = document.getElementById("authModal").dataset.next;
   closeAuth();

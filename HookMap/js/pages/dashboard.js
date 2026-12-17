@@ -264,6 +264,7 @@ function bindDashboard(){
   document.getElementById("dashLogin")?.addEventListener("click",()=>openAuth("login","dashboard"));
   document.getElementById("logoutBtn")?.addEventListener("click",()=>{
     currentUser = null;
+    updateHeaderAuth();
     showToast("Sessione demo terminata.");
     router();
   });
