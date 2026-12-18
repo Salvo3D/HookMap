@@ -13,13 +13,13 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 
 ## 1. Bug veri
 
-- [ ] `router.js`: ogni `router()` porta la pagina in cima (in Confronto, ogni scelta ti riporta su)
-- [ ] `auth.js`: dopo il login, "gruppo" e "viaggio" vanno a una pagina non trovata (`#/group:...`, `#/trip:...`)
+- [x] `router.js`: ogni `router()` porta la pagina in cima (in Confronto, ogni scelta ti riporta su)
+- [x] `auth.js`: dopo il login, "gruppo" e "viaggio" vanno a una pagina non trovata (`#/group:...`, `#/trip:...`)
 - [ ] `auth.js`: dopo il login l'azione iniziale (prenota, unisciti) non viene eseguita
-- [ ] `explore.js`: i filtri aggiornano la griglia ma non i marker della mappa
-- [ ] `explore.js`: il filtro provincia non dipende dalla regione (combinazioni impossibili, zero risultati)
-- [ ] `map.js` (`bindMapSearch`): aggiunge un nuovo listener `click` a ogni visita di Esplora
-- [ ] `components.js` (`showToast`): il timer precedente non viene fermato
+- [x] `explore.js`: i filtri aggiornano la griglia ma non i marker della mappa
+- [x] `explore.js`: il filtro provincia non dipende dalla regione (combinazioni impossibili, zero risultati)
+- [x] `map.js` (`bindMapSearch`): aggiunge un nuovo listener `click` a ogni visita di Esplora
+- [x] `components.js` (`showToast`): il timer precedente non viene fermato
 - [ ] Mobile: il pulsante "Accedi" è nascosto, resta solo "Registrati"
 - [ ] CSS: `.logo-img` senza stile, `.logo-mark` mai usata
 - [ ] `lake.js`: prenotazione accetta date passate e partenza prima dell'arrivo (diventa 1 notte senza avviso)
@@ -29,7 +29,7 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 
 ## 2. Funzioni vuote, finte o inutilizzate
 
-- [ ] Campi mai letti: `authEmail`, `hDate`, `bType`, `fNights`, `fPeople`
+- [ ] Campi mai letti: - [x]`authEmail`, - [ ]`hDate`, - [ ]`bType`, - [ ]`fNights`, - [ ]`fPeople`
 - [ ] `hSize` e `hPeople` (home) usati solo per un messaggio
 - [ ] Filtri **notti** e **numero pescatori**: implementarli (servono `maxAnglers` e dati sulle notti)
 - [x] Login uguale alla registrazione: nessuna password, email non letta
@@ -64,7 +64,6 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 - [ ] Aggiungere campi: `maxAnglers`, `sessions`, stagioni, prezzi per postazione, contatti, indirizzo, regolamento strutturato
 
 ## 4. Per renderlo pubblico
-
 ### Sicurezza
 - [ ] XSS: nome utente, post, commenti e URL immagine finiscono in `innerHTML` → `escapeHTML` o `textContent`
 - [ ] Backend con vero login (password hashata), sessioni, ruoli e permessi
@@ -101,7 +100,7 @@ Legenda: `[x]` fatto, `[ ]` da fare.
 - [ ] `theme.js`: togliere `document.write` nell'head (evita il lampo di colore)
 - [ ] `localStorage` per utente, confronto e preferiti (demo)
 - [ ] Filtri in tempo reale
-- [ ] Regioni e province in ordine alfabetico
+- [x] Regioni e province in ordine alfabetico
 - [ ] "Ordina per" (prezzo, voto, distanza)
 - [ ] `Intl.NumberFormat` per prezzi e date vere
 - [ ] Modal: `role="dialog"`, tasto Esc, gestione del focus
