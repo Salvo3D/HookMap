@@ -89,6 +89,8 @@ document.getElementById("authForm").addEventListener("submit",async e=>{
 
   let target = "#/dashboard";
   if(next?.startsWith("book:")) target = `#/lake/${next.split(":")[1]}`;
+  else if(next?.startsWith("group:")) target = "#/community";
+  else if(next?.startsWith("trip:")) target = "#/trips";
   else if(next) target = `#/${next}`;
 
   // se l'indirizzo è già quello, hashchange non scatta: aggiorno la pagina a mano

@@ -18,14 +18,13 @@ function explorePage(){
             <label for="fRegion">Regione</label>
             <select id="fRegion">
               <option value="">Tutte</option>
-              ${[...new Set(LAKES.map(l=>l.region))].map(r=>`<option>${r}</option>`).join("")}
-            </select>
+              ${[...new Set(LAKES.map(l=>l.region))].sort((a,b)=>a.localeCompare(b,"it")).map(r=>`<option>${r}</option>`).join("")}            </select>
           </div>
           <div class="filter-group">
             <label for="fProvince">Provincia</label>
             <select id="fProvince">
               <option value="">Tutte</option>
-              ${[...new Set(LAKES.map(l=>l.province))].map(p=>`<option>${p}</option>`).join("")}
+              ${[...new Set(LAKES.map(l=>l.province))].sort((a,b)=>a.localeCompare(b,"it")).map(p=>`<option>${p}</option>`).join("")}
             </select>
           </div>
           <div class="filter-group">
@@ -74,6 +73,16 @@ function explorePage(){
   </section>`;
 }
 
+function fillProvinces(){
+  const region = document.getElementById("fRegion").value;
+  const select = document.getElementById("fProvince");
+  const current = select.value;
+  const provinces = [...new Set(LAKES.filter(l=>!region || l.region===region).map(l=>l.province))]
+    .sort((a,b)=>a.localeCompare(b,"it"));
+  select.innerHTML = `<option value="">Tutte</option>` + provinces.map(p=>`<option>${p}</option>`).join("");
+  if(provinces.includes(current)) select.value = current;
+}
+
 function applyExploreFilters(){
   const region = document.getElementById("fRegion")?.value || "";
   const province = document.getElementById("fProvince")?.value || "";
@@ -97,6 +106,16 @@ function applyExploreFilters(){
   if(count) count.textContent = `${results.length} laghi disponibili nella demo`;
   if(grid) grid.innerHTML = results.length ? results.map(lakeCard).join("") : `<div class="empty">Nessun lago corrisponde ai filtri selezionati.</div>`;
 
+  // la mappa mostra solo i laghi filtrati
+  const map = maps.current;
+  if(map && map._lakeMarkers){
+    const ids = new Set(results.map(l=>l.id));
+    Object.entries(map._lakeMarkers).forEach(([id,marker])=>{
+      if(ids.has(id)) marker.addTo(map); else marker.remove();
+    });
+    if(results.length) map.fitBounds(results.map(l=>l.coords),{padding:[40,40],maxZoom:10});
+  }
+
   bindGlobalCardActions();
 }
 
@@ -108,9 +127,12 @@ function bindExplore(){
     label.textContent = `Fino a €${price.value}`;
   });
 
+  document.getElementById("fRegion")?.addEventListener("change",fillProvinces);
   document.getElementById("applyFilters")?.addEventListener("click",applyExploreFilters);
   document.getElementById("resetFilters")?.addEventListener("click",()=>{
-    ["fRegion","fProvince"].forEach(id=>document.getElementById(id).value="");
+    document.getElementById("fRegion").value = "";
+    fillProvinces();
+    document.getElementById("fProvince").value = "";
     document.getElementById("fMaxPrice").value = 80;
     label.textContent = "Fino a €80";
     ["fServices","fAccess","fBoat"].forEach(id=>{

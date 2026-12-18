@@ -1,10 +1,14 @@
 /* js/router.js */
 
+let lastRouteKey = null;
 function router(){
   const hash = location.hash.replace("#","") || "/";
   const [path, param] = hash.split("/").filter(Boolean);
 
-  window.scrollTo({top:0,behavior:"instant"});
+  // torna in cima solo se cambia pagina, non quando la stessa pagina viene ridisegnata
+  const routeKey = (path || "") + "/" + (param || "");
+  if(routeKey !== lastRouteKey) window.scrollTo({top:0,behavior:"instant"});
+  lastRouteKey = routeKey;
   document.querySelectorAll("[data-nav]").forEach(a=>a.classList.remove("active"));
 
   if(!path){
@@ -17,8 +21,10 @@ function router(){
     document.querySelector('[data-nav="explore"]')?.classList.add("active");
     initExploreMap();
     if(homeSearch){
-      if(homeSearch.region) document.getElementById("fRegion").value = homeSearch.region;
-      homeSearch = null;
+      if(homeSearch.region){
+        document.getElementById("fRegion").value = homeSearch.region;
+        fillProvinces();
+      }      homeSearch = null;
     }
     applyExploreFilters();
     bindExplore();

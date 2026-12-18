@@ -79,7 +79,10 @@ function bindMapSearch(map){
       if(first) first.click();
     }
   });
-  document.addEventListener("click", e=>{ if(!e.target.closest(".map-search")) box.hidden = true; });
+  // un solo listener alla volta: tolgo quello della visita precedente
+  if(window._mapSearchOutside) document.removeEventListener("click", window._mapSearchOutside);
+  window._mapSearchOutside = e=>{ if(!e.target.closest(".map-search")) box.hidden = true; };
+  document.addEventListener("click", window._mapSearchOutside);
 }
 
 function initLakeMap(lake){
